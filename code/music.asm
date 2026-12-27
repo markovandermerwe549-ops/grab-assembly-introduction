@@ -1,0 +1,62 @@
+LABEL loop
+SLEEP 0
+NOT R0 Song.Trg.Active
+IF R0 loop
+SET P1.Trg.Force 1
+SLEEP 40
+SET P1.Trg.Force 0
+SLEEP 330
+SET P1.Trg.Force 1
+SLEEP 40
+SET P1.Trg.Force 0
+SLEEP 330
+SET P5.Trg.Force 1
+SLEEP 40
+SET P5.Trg.Force 0
+SLEEP 330
+SET P5.Trg.Force 1
+SLEEP 40
+SET P5.Trg.Force 0
+SLEEP 330
+SET P6.Trg.Force 1
+SLEEP 40
+SET P6.Trg.Force 0
+SLEEP 330
+SET P6.Trg.Force 1
+SLEEP 40
+SET P6.Trg.Force 0
+SLEEP 330
+SET P5.Trg.Force 1
+SLEEP 40
+SET P5.Trg.Force 0
+SLEEP 330
+SLEEP 370
+SET P4.Trg.Force 1
+SLEEP 40
+SET P4.Trg.Force 0
+SLEEP 330
+SET P4.Trg.Force 1
+SLEEP 40
+SET P4.Trg.Force 0
+SLEEP 330
+SET P3.Trg.Force 1
+SLEEP 40
+SET P3.Trg.Force 0
+SLEEP 330
+SET P3.Trg.Force 1
+SLEEP 40
+SET P3.Trg.Force 0
+SLEEP 330
+SET P2.Trg.Force 1
+SLEEP 40
+SET P2.Trg.Force 0
+SLEEP 330
+SET P2.Trg.Force 1
+SLEEP 40
+SET P2.Trg.Force 0
+SLEEP 330
+SET P1.Trg.Force 1
+SLEEP 40
+SET P1.Trg.Force 0
+SLEEP 330
+GOTO loop

@@ -1,0 +1,94 @@
+SET R5 0
+SET R2 5
+LABEL loop
+ADD R1 Pg.Pos.Y 60
+MUL R1 R1 R5
+DIV R1 R1 60
+SUB R1 R1 1
+MUL Mk.Pos.Z R1 200
+SLEEP 0
+IF R5 play
+NOT R1 St.Trg.Active
+IF R1 loop
+SET R5 1
+SET R3 0
+SET R4 20
+SET R6 -1
+SET Sc.Sign.Number 0
+GOTO pick
+LABEL play
+LESS R1 Pg.Pos.Y -1
+IF R1 loop
+SUB R4 R4 DeltaTime
+LESS R1 R4 0
+IF R1 over
+FLOOR R1 R4
+EQUAL R0 R1 R6
+IF R0 tap
+SET R6 R1
+ADD R1 R1 1
+SET Tm.Sign.Number R1
+LABEL tap
+IF T1.Trg.Active p1
+IF T2.Trg.Active p2
+IF T3.Trg.Active p3
+IF T4.Trg.Active p4
+IF T5.Trg.Active p5
+IF T6.Trg.Active p6
+IF T7.Trg.Active p7
+IF T8.Trg.Active p8
+IF T9.Trg.Active p9
+GOTO loop
+LABEL p1
+SET R0 1
+GOTO hit
+LABEL p2
+SET R0 2
+GOTO hit
+LABEL p3
+SET R0 3
+GOTO hit
+LABEL p4
+SET R0 4
+GOTO hit
+LABEL p5
+SET R0 5
+GOTO hit
+LABEL p6
+SET R0 6
+GOTO hit
+LABEL p7
+SET R0 7
+GOTO hit
+LABEL p8
+SET R0 8
+GOTO hit
+LABEL p9
+SET R0 9
+GOTO hit
+LABEL hit
+EQUAL R1 R0 R2
+NOT R1 R1
+IF R1 loop
+ADD R3 R3 1
+SET Sc.Sign.Number R3
+SET Win.Trg.Force 1
+SLEEP 20
+SET Win.Trg.Force 0
+LABEL pick
+RAND R1 8
+ADD R2 R2 R1
+MOD R2 R2 9
+MOD R1 R2 3
+MUL R1 R1 0.5
+SUB Mk.Pos.X R1 0.5
+DIV R1 R2 3
+FLOOR R1 R1
+MUL R1 R1 0.34
+ADD Mk.Pos.Y R1 1.2
+ADD R2 R2 1
+GOTO loop
+LABEL over
+SET R5 0
+SET Tm.Sign.Number 0
+GOTO loop

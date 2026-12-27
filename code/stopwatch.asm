@@ -1,0 +1,46 @@
+SET R2 0
+SET R4 0
+SET R5 0
+LABEL loop
+SLEEP 0
+IF Rs.Trg.Active reset
+IF Go.Trg.Active press
+SET R7 0
+GOTO tick
+LABEL press
+IF R7 tick
+SET R7 1
+NOT R2 R2
+GOTO tick
+LABEL reset
+SET R2 0
+SET R4 0
+LABEL tick
+MUL R1 R2 DeltaTime
+ADD R4 R4 R1
+MUL R3 R4 10
+FLOOR R3 R3
+EQUAL R1 R3 R5
+IF R1 loop
+SET R5 R3
+SET S.Sign.Control 1
+DIV R0 R4 60
+FLOOR R0 R0
+SET S.Sign.Sel 1
+SET S.Sign.Write R0
+SET S.Sign.Sel 0
+SET S.Sign.Write 58
+MOD R0 R4 60
+DIV R1 R0 10
+FLOOR R1 R1
+ADD R1 R1 48
+SET S.Sign.Write R1
+MOD R1 R0 10
+FLOOR R1 R1
+ADD R1 R1 48
+SET S.Sign.Write R1
+SET S.Sign.Write 46
+MOD R1 R3 10
+ADD R1 R1 48
+SET S.Sign.Write R1
+GOTO loop

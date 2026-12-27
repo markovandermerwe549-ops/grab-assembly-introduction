@@ -1,0 +1,134 @@
+LABEL reset
+SET R2 0
+SET R3 0
+SET R4 0
+SET R5 1
+LABEL loop
+SLEEP 0
+IF K1.Trg.Active p1
+IF K2.Trg.Active p2
+IF K3.Trg.Active p3
+IF K4.Trg.Active p4
+IF K5.Trg.Active p5
+IF K6.Trg.Active p6
+IF K7.Trg.Active p7
+IF K8.Trg.Active p8
+IF K9.Trg.Active p9
+IF K10.Trg.Active p10
+IF K11.Trg.Active p11
+IF K12.Trg.Active p12
+IF K13.Trg.Active p13
+IF K14.Trg.Active p14
+IF K15.Trg.Active p15
+IF K16.Trg.Active p16
+SET R7 0
+GOTO loop
+LABEL p1
+SET R0 1
+GOTO press
+LABEL p2
+SET R0 2
+GOTO press
+LABEL p3
+SET R0 3
+GOTO press
+LABEL p4
+SET R0 4
+GOTO press
+LABEL p5
+SET R0 5
+GOTO press
+LABEL p6
+SET R0 6
+GOTO press
+LABEL p7
+SET R0 7
+GOTO press
+LABEL p8
+SET R0 8
+GOTO press
+LABEL p9
+SET R0 9
+GOTO press
+LABEL p10
+SET R0 10
+GOTO press
+LABEL p11
+SET R0 11
+GOTO press
+LABEL p12
+SET R0 12
+GOTO press
+LABEL p13
+SET R0 13
+GOTO press
+LABEL p14
+SET R0 14
+GOTO press
+LABEL p15
+SET R0 15
+GOTO press
+LABEL p16
+SET R0 16
+GOTO press
+LABEL press
+EQUAL R1 R0 R7
+SET R7 R0
+IF R1 loop
+LESS R1 R0 11
+IF R1 digit
+EQUAL R1 R0 16
+IF R1 clear
+IF R5 setop
+EQUAL R1 R4 11
+IF R1 add
+EQUAL R1 R4 12
+IF R1 sub
+EQUAL R1 R4 13
+IF R1 mul
+EQUAL R1 R4 14
+IF R1 div
+SET R3 R2
+GOTO show
+LABEL add
+ADD R3 R3 R2
+GOTO show
+LABEL sub
+SUB R3 R3 R2
+GOTO show
+LABEL mul
+MUL R3 R3 R2
+GOTO show
+LABEL div
+NOT R1 R2
+IF R1 error
+DIV R3 R3 R2
+LABEL show
+SET D.Sign.Number R3
+LABEL setop
+SET R4 R0
+SET R5 1
+GOTO loop
+LABEL digit
+NOT R1 R5
+IF R1 append
+SET R2 0
+SET R5 0
+LABEL append
+GREATER R1 R2 99999
+IF R1 loop
+MUL R2 R2 10
+ADD R2 R2 R0
+SUB R2 R2 1
+SET D.Sign.Number R2
+GOTO loop
+LABEL clear
+SET D.Sign.Number 0
+GOTO reset
+LABEL error
+SET D.Sign.Control 1
+SET D.Sign.Sel 0
+SET D.Sign.Write 69
+SET D.Sign.Write 82
+SET D.Sign.Write 82
+GOTO reset

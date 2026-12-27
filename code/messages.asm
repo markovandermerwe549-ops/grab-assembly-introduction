@@ -1,0 +1,201 @@
+SET R3 0
+SET R5 0
+SET T.Sign.Sel 0
+LABEL loop
+ADD R0 Pg.Pos.Y 60
+EQUAL R1 R5 1
+MUL R1 R1 R0
+SUB M1.Pos.Y R1 60
+EQUAL R1 R5 2
+MUL R1 R1 R0
+SUB M2.Pos.Y R1 60
+EQUAL R1 R5 3
+MUL R1 R1 R0
+SUB M3.Pos.Y R1 60
+EQUAL R1 R5 4
+MUL R1 R1 R0
+SUB M4.Pos.Y R1 60
+EQUAL R1 R5 5
+MUL R1 R1 R0
+SUB M5.Pos.Y R1 60
+EQUAL R1 R5 6
+MUL R1 R1 R0
+SUB M6.Pos.Y R1 60
+EQUAL R1 R5 7
+MUL R1 R1 R0
+SUB M7.Pos.Y R1 60
+SLEEP 0
+EQUAL R1 R5 7
+NOT R1 R1
+IF R1 keys
+SUB R6 R6 DeltaTime
+GREATER R1 R6 0
+IF R1 keys
+RAND R5 5
+ADD R5 R5 2
+EQUAL R1 R2 8
+NOT R1 R1
+IF R1 ping
+SET R5 1
+LABEL ping
+SET Msg.Trg.Force 1
+SLEEP 20
+SET Msg.Trg.Force 0
+GOTO loop
+LABEL keys
+IF K1.Trg.Active p1
+IF K2.Trg.Active p2
+IF K3.Trg.Active p3
+IF K4.Trg.Active p4
+IF K5.Trg.Active p5
+IF K6.Trg.Active p6
+IF K7.Trg.Active p7
+IF K8.Trg.Active p8
+IF K9.Trg.Active p9
+IF K10.Trg.Active p10
+IF K11.Trg.Active p11
+IF K12.Trg.Active p12
+IF K13.Trg.Active p13
+IF K14.Trg.Active p14
+IF K15.Trg.Active p15
+IF K16.Trg.Active p16
+IF K17.Trg.Active p17
+IF K18.Trg.Active p18
+IF K19.Trg.Active p19
+IF K20.Trg.Active p20
+IF K21.Trg.Active p21
+IF K22.Trg.Active p22
+IF K23.Trg.Active p23
+IF K24.Trg.Active p24
+IF K25.Trg.Active p25
+IF K26.Trg.Active p26
+IF K27.Trg.Active p27
+IF K28.Trg.Active p28
+IF K29.Trg.Active p29
+SET R7 0
+GOTO loop
+LABEL p1
+SET R0 1
+GOTO press
+LABEL p2
+SET R0 2
+GOTO press
+LABEL p3
+SET R0 3
+GOTO press
+LABEL p4
+SET R0 4
+GOTO press
+LABEL p5
+SET R0 5
+GOTO press
+LABEL p6
+SET R0 6
+GOTO press
+LABEL p7
+SET R0 7
+GOTO press
+LABEL p8
+SET R0 8
+GOTO press
+LABEL p9
+SET R0 9
+GOTO press
+LABEL p10
+SET R0 10
+GOTO press
+LABEL p11
+SET R0 11
+GOTO press
+LABEL p12
+SET R0 12
+GOTO press
+LABEL p13
+SET R0 13
+GOTO press
+LABEL p14
+SET R0 14
+GOTO press
+LABEL p15
+SET R0 15
+GOTO press
+LABEL p16
+SET R0 16
+GOTO press
+LABEL p17
+SET R0 17
+GOTO press
+LABEL p18
+SET R0 18
+GOTO press
+LABEL p19
+SET R0 19
+GOTO press
+LABEL p20
+SET R0 20
+GOTO press
+LABEL p21
+SET R0 21
+GOTO press
+LABEL p22
+SET R0 22
+GOTO press
+LABEL p23
+SET R0 23
+GOTO press
+LABEL p24
+SET R0 24
+GOTO press
+LABEL p25
+SET R0 25
+GOTO press
+LABEL p26
+SET R0 26
+GOTO press
+LABEL p27
+SET R0 27
+GOTO press
+LABEL p28
+SET R0 28
+GOTO press
+LABEL p29
+SET R0 29
+GOTO press
+LABEL press
+EQUAL R1 R0 R7
+SET R7 R0
+IF R1 loop
+EQUAL R1 R5 7
+IF R1 loop
+EQUAL R1 R0 29
+IF R1 send
+EQUAL R1 R0 28
+IF R1 del
+GREATER R1 R3 39
+IF R1 loop
+IF R3 more
+SET T.Sign.Control 1
+SET R5 0
+SET R2 R0
+LABEL more
+ADD R3 R3 1
+ADD R1 R0 64
+LESS R4 R0 27
+IF R4 write
+SET R1 32
+LABEL write
+SET T.Sign.Write R1
+GOTO loop
+LABEL del
+NOT R1 R3
+IF R1 loop
+SET T.Sign.Control 2
+SUB R3 R3 1
+GOTO loop
+LABEL send
+NOT R1 R3
+IF R1 loop
+SET R3 0
+SET R5 7
+SET R6 1.5
+GOTO loop
